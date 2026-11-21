@@ -2769,7 +2769,7 @@ function topSpend() {
   const Y0 = Math.min(...B.map(b => b[1]), ...top.map((i, k) => P[k][1] - r(i) - 7)), Y1 = Math.max(...top.map((i, k) => P[k][1] + r(i) + 7));
   const vb = `${(X0 - 4).toFixed(1)} ${(Y0 - 4).toFixed(1)} ${(X1 - X0 + 8).toFixed(1)} ${(Y1 - Y0 + 8).toFixed(1)}`;
   return `<div class="card c-paper">
-    <div class="row between"><span class="t18">${m ? '9월' : '지난주'} 어디에 썼나</span><span class="t10 mute num">${m ? '9.1 – 9.30' : '10.5 – 10.11'}</span></div>
+    <div class="row between"><span class="t18">${m ? '9월' : '지난주'} 많이 쓴 곳</span><span class="t10 mute num">${m ? '9.1 – 9.30' : '10.5 – 10.11'}</span></div>
     <div class="row between mt8"><div class="row g4" role="tablist" aria-label="보기 방식">${[['circle','금액순'],['chg',m ? '전월 대비' : '전주 대비']].map(([k, l]) => `<button class="chip pchip ${S.topView === k ? 'on' : ''}" role="tab" aria-selected="${S.topView === k}" data-act="topView" data-v="${k}">${l}</button>`).join('')}</div>
       <span class="t10 mute">${chg ? '증감 금액' : `상위 4개 · 전체의 ${pct(share)}`}</span></div>
     ${chg ? `<div class="mt16">${diverging()}</div><div class="row g16 t10 mute mt8"><span class="row g4"><i style="width:16px;height:8px;border-radius:4px;background:#00A8D8;display:inline-block"></i>늘었어요</span><span class="row g4"><i style="width:16px;height:8px;border-radius:4px;background:#325A7F;display:inline-block"></i>줄었어요</span></div>` : `<svg viewBox="${vb}" width="100%" class="mt8" role="img" aria-label="상위 지출: ${top.map(i => `${i.c} ${won(i.a)}원`).join(', ')}">
