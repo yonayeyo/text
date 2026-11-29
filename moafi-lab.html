@@ -499,6 +499,8 @@ button.ph-tag{color:var(--mute)}
 .stamp.todo .st{border:1.5px dashed var(--g4);color:var(--g6)}
 .setrow{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center}
 .stepper{display:flex;align-items:center;gap:8px}
+.pre-v{display:flex;align-items:center;gap:8px}
+.pre-chg{height:24px;padding:0 10px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--g3);font-size:12px;color:var(--ink);background:var(--paper)}
 .stepper button{width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line);font-size:14px;display:grid;place-items:center}
 .ledcal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
 .ledcal .wd{font-size:10px;color:var(--mute);text-align:center;padding-bottom:4px}
@@ -1544,6 +1546,7 @@ const S = {
   gNew:{ type:'전세 자금', amt:10000000, months:24 },
   cert:false, printed:new Set(), chalOn:['cafe'], chalCert:new Set(), chalPick:'all', calOpen:false, league:'all', liked:new Set(), benefitMoved:false, deductOk:false, pointsMoved:false, interest:new Set(),
   switches:{ pre:true, emer:true, budget:true, fixed:false },
+  pre:{ day:25, amt:300000 }, preDraft:null,
   extras:new Set(), todayMore:false, from:null, deckOpen:false,
   chat:[], flowSel:null, topSel:null, topView:'circle', acctSel:null, cutApplied:null,
 };
@@ -3036,7 +3039,9 @@ function vPlan(pvOver, noHead) {
           <div class="stack8 mt16">${[['월세','450,000','매월 1일'],['통신비','55,000','매월 15일'],['구독 (OTT 2 · 음악)','45,000','매월 각각'],['실손보험','32,000','매월 20일']].map(f => `<div class="row between t12"><span class="row g8">${ic('check', 16)}${f[0]}</span><span class="mute num">${f[1]}원 · ${f[2]}</span></div>`).join('')}</div>
           <button class="btn full mt16" data-act="fixedOk">4건 등록</button>
         </div>` : `<div class="card c-paper">
-          <div class="setrow"><span class="ib ink">${ic(r.icn, 20)}</span><div><div class="t16">${r.t}${r.term ? term() : ''}</div><div class="t12 mute num">${r.v}</div></div>
+          <div class="setrow"><span class="ib ink">${ic(r.icn, 20)}</span><div><div class="t16">${r.t}${r.term ? term() : ''}</div>${r.k === 'pre'
+            ? `<div class="pre-v"><span class="t12 mute num">매월 ${S.pre.day}일 · ${won(S.pre.amt)}원</span><button class="pre-chg" data-act="preEdit" aria-label="선저축 날짜와 금액 변경">변경</button></div><div class="t12 mute">독립 준비 자금 적금으로</div>`
+            : `<div class="t12 mute num">${r.v}</div>`}</div>
           <button class="switch ${S.switches[r.k] !== false ? 'on' : ''}" data-act="sw" data-v="${r.k}" role="switch" aria-checked="${S.switches[r.k] !== false}" aria-label="${r.t} 켜기"></button></div>
           ${r.term ? termDef(r.term) : ''}
           ${r.bar != null ? `<div class="glowbar mt16" style="height:8px"><i style="width:${r.bar * 100}%"></i></div><div class="row between t10 mute mt8"><span>생활비 3개월 기준</span><span>${pct(r.bar)}</span></div>` : ''}
@@ -3424,6 +3429,19 @@ function sheetHTML(name) {
         <p class="t14 mt12">${m1 - m0 > 0 ? `목표 달성이 ${m1 - m0}개월 늦어져요` : '달성 시점은 그대로예요'}</p></div>
       <p class="t12 mute mt12">꺼낼 수는 있어요. 다만 다시 채우려면 한 달에 ${W(Math.ceil(a / 6 / 1000) * 1000)}씩 6개월이 필요해요.</p>
       <div class="row g8 mt16"><button class="btn ghost" style="flex:1" data-act="wDo">그래도 꺼내기</button><button class="btn" style="flex:1" data-act="closeSheet">꺼내지 않기</button></div>`;
+    }
+    case 'preEdit': {
+      const p = S.preDraft || (S.preDraft = { ...S.pre }), remain = Math.max(0, 5000000 - S.goalSaved), mo = Math.ceil(remain / p.amt);
+      return head('월급날 선저축 변경', '언제 얼마를 먼저 모을지 정해요') + `
+      <div class="g-row mt24"><span class="t12 mute">날짜</span><span class="g-val"><span class="t14">매월</span><span class="n24">${p.day}</span><span class="t14">일</span></span></div>
+      <div class="row between mt8"><div class="row g8">${[[25, '월급날'], [26, '다음 날']].map(([d, n]) => `<button class="chip ${p.day === d ? 'on' : ''}" data-act="preDay" data-v="${d}">${n} · ${d}일</button>`).join('')}</div>
+        <span class="stepper"><button data-act="preDay" data-d="-1" aria-label="하루 앞당기기">−</button><button data-act="preDay" data-d="1" aria-label="하루 미루기">+</button></span></div>
+      <div class="g-row mt24"><span class="t12 mute">금액</span><span class="g-val"><span class="n24">${won(p.amt)}</span><span class="cur t12">₩</span></span></div>
+      <div class="row between mt8"><div class="row g8">${[200000, 300000, 500000].map(v => `<button class="chip ${p.amt === v ? 'on' : ''}" data-act="preAmt" data-v="${v}">${man(v)} 원</button>`).join('')}</div>
+        <span class="stepper"><button data-act="preAmt" data-d="-10000" aria-label="10,000원 줄이기">−</button><button data-act="preAmt" data-d="10000" aria-label="10,000원 늘리기">+</button></span></div>
+      <div class="card c-paper mt24"><div class="row between t14"><span class="mute">모으는 곳</span><span>독립 준비 자금 적금</span></div>
+        <div class="row between t14 mt8"><span class="mute">목표 5,000,000원까지</span><span class="num">약 ${mo}개월</span></div></div>
+      <button class="btn full mt16" data-act="preSave">저장</button>`;
     }
     case 'goalAdd': {
       const g = S.gNew, mon = Math.ceil(g.amt / g.months / 1000) * 1000;
@@ -3872,6 +3890,10 @@ document.addEventListener('click', e => {
     case 'goalGo': closeSheet(); S.mode = 'app'; S.sub = null; S.tab = 'plan'; S.planView = 'goal'; S.goalSel = v; render(false); break;
     case 'gType': S.gNew.type = v; refreshSheet(); break;
     case 'gAmt': S.gNew.amt = +v; refreshSheet(); break;
+    case 'preEdit': S.preDraft = { ...S.pre }; openSheet('preEdit'); break;
+    case 'preDay': { const p = S.preDraft; p.day = el.dataset.d ? Math.min(28, Math.max(1, p.day + +el.dataset.d)) : +v; refreshSheet(); break; }
+    case 'preAmt': { const p = S.preDraft; p.amt = el.dataset.d ? Math.min(2000000, Math.max(10000, p.amt + +el.dataset.d)) : +v; refreshSheet(); break; }
+    case 'preSave': S.pre = { ...S.preDraft }; S.preDraft = null; closeSheet(); render(); simpleToast(`매월 ${S.pre.day}일 · ${W(S.pre.amt)} 선저축으로 바꿨어요`); break;
     case 'gMon': S.gNew.months = +v; refreshSheet(); break;
     case 'gCreate': { const g = S.gNew; const id = 'g' + Date.now(); const t = new Date(2026, 9 + g.months, 1);
       S.goals.push({ id, n:g.type, target:g.amt, saved:0, due:`${t.getFullYear()}.${String(t.getMonth() + 1).padStart(2, '0')}` }); S.goalSel = id; closeSheet(); render(); simpleToast(`${g.type} 목표를 만들었어요`); break; }
