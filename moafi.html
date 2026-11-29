@@ -704,6 +704,7 @@ button.ph-tag{color:var(--mute)}
 .g-val{display:flex;align-items:baseline;gap:4px}
 .g-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * var(--m));padding:0 var(--m)}
 .g-chips::-webkit-scrollbar{display:none}
+.to-chips .chip{flex:none;white-space:nowrap}
 .g-chips .chip{flex:none}
 .rng{-webkit-appearance:none;appearance:none;width:100%;height:32px;margin:8px 0 4px;background:transparent;cursor:pointer}
 .rng::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:linear-gradient(90deg,var(--navy) var(--p),#E3E6EA var(--p))}
@@ -3445,7 +3446,7 @@ function sheetHTML(name) {
       <div class="row between mt8"><div class="row g8">${C.amts.map(v => `<button class="chip ${p.amt === v ? 'on' : ''}" data-act="autoAmt" data-v="${v}">${man(v)} 원</button>`).join('')}</div>
         <span class="stepper"><button data-act="autoAmt" data-d="-10000" aria-label="10,000원 줄이기">−</button><button data-act="autoAmt" data-d="10000" aria-label="10,000원 늘리기">+</button></span></div>
       <div class="t12 mute mt24">모으는 곳</div>
-      <div class="row g8 mt8" style="flex-wrap:wrap">${ACCOUNTS.filter(x => x.k !== 'life').map(x => `<button class="chip ${p.to === x.k ? 'on' : ''}" data-act="autoTo" data-v="${x.k}" aria-pressed="${p.to === x.k}">${x.n}</button>`).join('')}</div>
+      <div class="g-chips mt8 to-chips">${ACCOUNTS.filter(x => x.k !== 'life').map(x => `<button class="chip ${p.to === x.k ? 'on' : ''}" data-act="autoTo" data-v="${x.k}" aria-pressed="${p.to === x.k}">${x.n}</button>`).join('')}</div>
       <div class="t12 mute mt8">${(ACCOUNTS.find(x => x.k === p.to) || {}).raw || ''}</div>
       <div class="card c-paper mt16"><div class="row between t14"><span class="mute">1년 동안 모이는 돈</span><span class="num">${W(p.amt * 12)}</span></div>
         ${p.to === 'goal' ? `<div class="row between t14 mt8"><span class="mute">목표 5,000,000원까지</span><span class="num">약 ${mo}개월</span></div>` : ''}</div>
