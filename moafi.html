@@ -3457,15 +3457,15 @@ function sheetHTML(name) {
       const k = S.autoKey, p = S.autoDraft || (S.autoDraft = { ...S.auto[k] }), C = AUTO_CFG[k], acc = ACCOUNTS.find(x => x.k === p.to) || {};
       const remain = Math.max(0, 5000000 - S.goalSaved), mo = Math.ceil(remain / p.amt);
       return head(`${C.t} 변경`, '언제 · 얼마를 · 어디에 모을지 정해요') + `
-      <div class="ae-sec"><div class="ae-h"><span class="t12 mute">날짜</span><span class="ae-v"><span class="t14">매월</span><span class="n24">${p.day}</span><span class="t14">일</span>
+      <div class="ae-sec"><div class="ae-h"><span class="t14">날짜</span><span class="ae-v"><span class="t14">매월</span><span class="n24">${p.day}</span><span class="t14">일</span>
         <button class="ae-btn ${S.aeCal ? 'on' : ''}" data-act="aeCal" aria-expanded="${!!S.aeCal}" aria-label="날짜 고르기">${ic('calendar', 16)}</button></span></div>
         ${S.aeCal ? `<div class="ae-cal">${Array.from({ length: 28 }, (_, i) => i + 1).map(d => `<button class="${p.day === d ? 'on' : ''}${d === 25 ? ' pay' : ''}" data-act="autoDay" data-v="${d}" aria-label="${d}일${d === 25 ? ' 월급날' : ''}">${d}</button>`).join('')}</div>
         <div class="t10 mute ae-gap"><i class="ae-paydot"></i> 월급날 · 29~31일은 없는 달이 있어 고를 수 없어요</div>` : ''}</div>
-      <div class="ae-sec"><div class="ae-h"><span class="t12 mute">금액</span><span class="ae-v">
+      <div class="ae-sec"><div class="ae-h"><span class="t14">금액</span><span class="ae-v">
         <button class="ae-btn" data-act="autoAmt" data-d="-10000" aria-label="10,000원 줄이기">−</button>
         <input class="ae-amt n24 num" id="aeAmt" inputmode="numeric" value="${won(p.amt)}" aria-label="금액 직접 입력"><span class="cur t12">₩</span>
         <button class="ae-btn" data-act="autoAmt" data-d="10000" aria-label="10,000원 늘리기">+</button></span></div></div>
-      <div class="ae-sec"><div class="ae-h"><span class="t12 mute">모으는 곳</span><span class="t12 mute">${acc.raw || ''}</span></div>
+      <div class="ae-sec"><div class="ae-h"><span class="t14">모으는 곳</span><span class="t12 mute">${acc.raw || ''}</span></div>
         <div class="g-chips ae-gap to-chips">${ACCOUNTS.filter(x => x.k !== 'life').map(x => `<button class="chip ${p.to === x.k ? 'on' : ''}" data-act="autoTo" data-v="${x.k}" aria-pressed="${p.to === x.k}">${x.n}</button>`).join('')}</div></div>
       <div class="card c-paper mt24"><div class="row between t14"><span class="mute">1년 동안 모이는 돈</span><span class="num">${W(p.amt * 12)}</span></div>
         ${p.to === 'goal' ? `<div class="row between t14 mt8"><span class="mute">목표 5,000,000원까지</span><span class="num">약 ${mo}개월</span></div>` : ''}</div>
