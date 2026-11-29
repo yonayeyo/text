@@ -705,6 +705,22 @@ button.ph-tag{color:var(--mute)}
 .g-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * var(--m));padding:0 var(--m)}
 .g-chips::-webkit-scrollbar{display:none}
 .to-chips .chip{flex:none;white-space:nowrap}
+/* 자동 설정 변경 시트: 구획 24 · 머리줄 높이 40 · 머리줄 → 내용 12 */
+.ae-sec{margin-top:24px}
+.ae-h{display:flex;justify-content:space-between;align-items:center;min-height:40px}
+.ae-v{display:flex;align-items:baseline;gap:4px}
+.ae-v .ae-btn{align-self:center}
+.ae-gap{margin-top:12px}
+.ae-btn{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line);font-size:14px;color:var(--ink);flex:none;margin-left:4px}
+.ae-v .ae-btn:first-child{margin:0 4px 0 0}
+.ae-btn.on{background:var(--ink);color:var(--paper);box-shadow:none}
+.ae-amt{width:7.2ch;border:0;background:none;text-align:right;color:var(--ink);font-family:var(--f-num);padding:0;outline:none;border-bottom:1px dashed var(--g3)}
+.ae-amt:focus{border-bottom-color:var(--ink)}
+.ae-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px}
+.ae-cal button{width:36px;height:36px;justify-self:center;display:grid;place-items:center;border-radius:999px;font-size:14px;font-family:var(--f-num);position:relative;color:var(--ink)}
+.ae-cal button.on{background:var(--ink);color:var(--paper)}
+.ae-cal button.pay::after,.ae-paydot{content:"";position:absolute;left:50%;bottom:3px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--g4)}
+.ae-paydot{position:relative;display:inline-block;left:auto;bottom:auto;margin:0 2px 1px 0;vertical-align:middle}
 .g-chips .chip{flex:none}
 .rng{-webkit-appearance:none;appearance:none;width:100%;height:32px;margin:8px 0 4px;background:transparent;cursor:pointer}
 .rng::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:linear-gradient(90deg,var(--navy) var(--p),#E3E6EA var(--p))}
@@ -3385,7 +3401,8 @@ document.addEventListener('input', e => {
   const mon = Math.ceil(g.amt / g.months / 1000) * 1000;
   document.getElementById('gMonthly').textContent = won(mon); document.getElementById('gNote').textContent = gNote(mon);
 });
-document.addEventListener('change', e => { if (e.target.id === 'gAmtR' || e.target.id === 'gMonR') { log(`탭 ${e.target.id === 'gAmtR' ? 'gAmt' : 'gMon'}:slider=${e.target.value}`); refreshSheet(); } });
+document.addEventListener('change', e => { if (e.target.id === 'aeAmt' && S.autoDraft) { const n = Math.round((+e.target.value.replace(/[^0-9]/g, '') || 0) / 1000) * 1000; S.autoDraft.amt = Math.min(2000000, Math.max(10000, n)); refreshSheet(); return; }
+   if (e.target.id === 'gAmtR' || e.target.id === 'gMonR') { log(`탭 ${e.target.id === 'gAmtR' ? 'gAmt' : 'gMon'}:slider=${e.target.value}`); refreshSheet(); } });
 function sheetHTML(name) {
   const d = D();
   const close = `<div class="grab"></div>`;
@@ -3436,19 +3453,21 @@ function sheetHTML(name) {
       <div class="row g8 mt16"><button class="btn ghost" style="flex:1" data-act="wDo">그래도 꺼내기</button><button class="btn" style="flex:1" data-act="closeSheet">꺼내지 않기</button></div>`;
     }
     case 'autoEdit': {
-      const k = S.autoKey, p = S.autoDraft || (S.autoDraft = { ...S.auto[k] }), C = AUTO_CFG[k];
+      // 구획마다 같은 구조: 머리줄(라벨 · 현재 값 · 조작) → 12px → 펼친 내용. 현재 값은 한 번만 보인다
+      const k = S.autoKey, p = S.autoDraft || (S.autoDraft = { ...S.auto[k] }), C = AUTO_CFG[k], acc = ACCOUNTS.find(x => x.k === p.to) || {};
       const remain = Math.max(0, 5000000 - S.goalSaved), mo = Math.ceil(remain / p.amt);
       return head(`${C.t} 변경`, '언제 · 얼마를 · 어디에 모을지 정해요') + `
-      <div class="g-row mt24"><span class="t12 mute">날짜</span><span class="g-val"><span class="t14">매월</span><span class="n24">${p.day}</span><span class="t14">일</span></span></div>
-      <div class="row between mt8"><div class="row g8">${[[25, '월급날'], [26, '다음 날']].map(([d, n]) => `<button class="chip ${p.day === d ? 'on' : ''}" data-act="autoDay" data-v="${d}">${n} · ${d}일</button>`).join('')}</div>
-        <span class="stepper"><button data-act="autoDay" data-d="-1" aria-label="하루 앞당기기">−</button><button data-act="autoDay" data-d="1" aria-label="하루 미루기">+</button></span></div>
-      <div class="g-row mt24"><span class="t12 mute">금액</span><span class="g-val"><span class="n24">${won(p.amt)}</span><span class="cur t12">₩</span></span></div>
-      <div class="row between mt8"><div class="row g8">${C.amts.map(v => `<button class="chip ${p.amt === v ? 'on' : ''}" data-act="autoAmt" data-v="${v}">${man(v)} 원</button>`).join('')}</div>
-        <span class="stepper"><button data-act="autoAmt" data-d="-10000" aria-label="10,000원 줄이기">−</button><button data-act="autoAmt" data-d="10000" aria-label="10,000원 늘리기">+</button></span></div>
-      <div class="t12 mute mt24">모으는 곳</div>
-      <div class="g-chips mt8 to-chips">${ACCOUNTS.filter(x => x.k !== 'life').map(x => `<button class="chip ${p.to === x.k ? 'on' : ''}" data-act="autoTo" data-v="${x.k}" aria-pressed="${p.to === x.k}">${x.n}</button>`).join('')}</div>
-      <div class="t12 mute mt8">${(ACCOUNTS.find(x => x.k === p.to) || {}).raw || ''}</div>
-      <div class="card c-paper mt16"><div class="row between t14"><span class="mute">1년 동안 모이는 돈</span><span class="num">${W(p.amt * 12)}</span></div>
+      <div class="ae-sec"><div class="ae-h"><span class="t12 mute">날짜</span><span class="ae-v"><span class="t14">매월</span><span class="n24">${p.day}</span><span class="t14">일</span>
+        <button class="ae-btn ${S.aeCal ? 'on' : ''}" data-act="aeCal" aria-expanded="${!!S.aeCal}" aria-label="날짜 고르기">${ic('calendar', 16)}</button></span></div>
+        ${S.aeCal ? `<div class="ae-cal">${Array.from({ length: 28 }, (_, i) => i + 1).map(d => `<button class="${p.day === d ? 'on' : ''}${d === 25 ? ' pay' : ''}" data-act="autoDay" data-v="${d}" aria-label="${d}일${d === 25 ? ' 월급날' : ''}">${d}</button>`).join('')}</div>
+        <div class="t10 mute ae-gap"><i class="ae-paydot"></i> 월급날 · 29~31일은 없는 달이 있어 고를 수 없어요</div>` : ''}</div>
+      <div class="ae-sec"><div class="ae-h"><span class="t12 mute">금액</span><span class="ae-v">
+        <button class="ae-btn" data-act="autoAmt" data-d="-10000" aria-label="10,000원 줄이기">−</button>
+        <input class="ae-amt n24 num" id="aeAmt" inputmode="numeric" value="${won(p.amt)}" aria-label="금액 직접 입력"><span class="cur t12">₩</span>
+        <button class="ae-btn" data-act="autoAmt" data-d="10000" aria-label="10,000원 늘리기">+</button></span></div></div>
+      <div class="ae-sec"><div class="ae-h"><span class="t12 mute">모으는 곳</span><span class="t12 mute">${acc.raw || ''}</span></div>
+        <div class="g-chips ae-gap to-chips">${ACCOUNTS.filter(x => x.k !== 'life').map(x => `<button class="chip ${p.to === x.k ? 'on' : ''}" data-act="autoTo" data-v="${x.k}" aria-pressed="${p.to === x.k}">${x.n}</button>`).join('')}</div></div>
+      <div class="card c-paper mt24"><div class="row between t14"><span class="mute">1년 동안 모이는 돈</span><span class="num">${W(p.amt * 12)}</span></div>
         ${p.to === 'goal' ? `<div class="row between t14 mt8"><span class="mute">목표 5,000,000원까지</span><span class="num">약 ${mo}개월</span></div>` : ''}</div>
       <button class="btn full mt16" data-act="autoSave">저장</button>`;
     }
@@ -3899,8 +3918,9 @@ document.addEventListener('click', e => {
     case 'goalGo': closeSheet(); S.mode = 'app'; S.sub = null; S.tab = 'plan'; S.planView = 'goal'; S.goalSel = v; render(false); break;
     case 'gType': S.gNew.type = v; refreshSheet(); break;
     case 'gAmt': S.gNew.amt = +v; refreshSheet(); break;
-    case 'autoEdit': S.autoKey = v; S.autoDraft = { ...S.auto[v] }; openSheet('autoEdit'); break;
-    case 'autoDay': { const p = S.autoDraft; p.day = el.dataset.d ? Math.min(28, Math.max(1, p.day + +el.dataset.d)) : +v; refreshSheet(); break; }
+    case 'autoEdit': S.autoKey = v; S.autoDraft = { ...S.auto[v] }; S.aeCal = false; openSheet('autoEdit'); break;
+    case 'aeCal': S.aeCal = !S.aeCal; refreshSheet(); break;
+    case 'autoDay': { const p = S.autoDraft; p.day = +v; S.aeCal = false; refreshSheet(); break; }
     case 'autoAmt': { const p = S.autoDraft; p.amt = el.dataset.d ? Math.min(2000000, Math.max(10000, p.amt + +el.dataset.d)) : +v; refreshSheet(); break; }
     case 'autoTo': S.autoDraft.to = v; refreshSheet(); break;
     case 'autoSave': { const k = S.autoKey, p = S.auto[k] = { ...S.autoDraft }; S.autoDraft = null; closeSheet(); render(); simpleToast(`${AUTO_CFG[k].t} · 매월 ${p.day}일 ${W(p.amt)} → ${acctName(p.to)}`); break; }
