@@ -41,7 +41,7 @@
   color-scheme:light;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{background:#E4E7E9}
+html,body{background:#EEF0F2}
 body{font-family:var(--f-kr);font-weight:400;color:var(--ink);-webkit-font-smoothing:antialiased;word-break:keep-all;line-height:1.45}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
 button:focus-visible,input:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
@@ -50,10 +50,22 @@ svg{display:block}
 .num,.n56,.n32,.n24,.n20{font-variant-numeric:tabular-nums}
 
 /* ---------- stage ---------- */
-.stage{min-height:100vh;display:flex;gap:72px;justify-content:center;align-items:flex-start;padding:40px 16px 64px}
-.panel{width:380px;flex:none;position:sticky;top:40px;display:grid;gap:32px;font-size:13px;color:var(--ink)}
-.panel h1{font-family:var(--f-disp);font-weight:600;font-size:40px;line-height:1;letter-spacing:-.01em}
-.panel .lead{color:var(--g6);font-size:13px;line-height:1.55}
+.site-h{max-width:990px;margin:0 auto;padding:28px 32px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #DDE0E4}
+.site-h .wm{font-size:26px}
+.site-meta{font-size:12px;color:var(--g6);font-family:var(--f-mono);letter-spacing:.02em}
+.stage{display:flex;gap:96px;justify-content:center;align-items:flex-start;padding:56px 32px 96px}
+.hero-t{font-size:34px;line-height:1.32;font-weight:600;letter-spacing:-.025em;color:var(--ink)}
+/* 기기 목업: 티타늄 테두리 · 검은 베젤 · 측면 버튼 · 바닥 그림자 */
+.device-wrap{position:relative;flex:none;isolation:isolate}
+.device-wrap::before{content:"";position:absolute;inset:-90px -140px;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0));z-index:-1;pointer-events:none}
+.device-wrap::after{content:"";position:absolute;left:14%;right:14%;bottom:-26px;height:44px;border-radius:50%;background:radial-gradient(closest-side,rgba(10,14,22,.32),rgba(10,14,22,0));filter:blur(8px);z-index:-1;pointer-events:none}
+.hw{position:absolute;width:4px;background:linear-gradient(90deg,#5e6166,#d9dbde 55%,#7c7f84);z-index:-1}
+.hw.l{left:-8px;border-radius:3px 0 0 3px}.hw.r{right:-8px;border-radius:0 3px 3px 0;background:linear-gradient(270deg,#5e6166,#d9dbde 55%,#7c7f84)}
+.hw.act{top:146px;height:32px}.hw.vu{top:208px;height:60px}.hw.vd{top:282px;height:60px}.hw.pw{top:232px;height:96px}
+.hw.cam{top:560px;height:58px;width:3px;right:-7px;background:linear-gradient(270deg,#2b2d31,#7d8086)}
+.panel{width:400px;flex:none;position:sticky;top:40px;display:grid;gap:32px;font-size:13px;color:var(--ink)}
+.panel h1.hero-t{font-family:var(--f-kr)}
+.panel .lead{color:var(--g6);font-size:14px;line-height:1.65;margin-top:14px}
 .panel h2{font-size:11px;letter-spacing:.14em;color:var(--g6);margin-bottom:8px;font-weight:500}
 .panel .pl{display:flex;flex-wrap:wrap;gap:6px}
 .panel .pl button{height:32px;padding:0 12px;border-radius:999px;background:var(--paper);border:1px solid var(--g3);font-size:12px}
@@ -75,13 +87,14 @@ svg{display:block}
 .panel .g-foot{margin-top:14px;padding-top:12px;border-top:1px solid var(--g2);font-size:11px;color:var(--g6);line-height:1.5}
 .panel .spec{font-family:var(--f-mono);font-size:11px;color:var(--g6);line-height:1.7}
 
-.device{width:422px;height:894px;padding:10px;border-radius:64px;background:#0B0E12;box-shadow:0 0 0 2px #373A3E inset,0 30px 60px -20px rgba(0,0,0,.35);flex:none}
-.screen{position:relative;width:100%;height:100%;border-radius:54px;overflow:hidden;background:var(--bg);isolation:isolate}
+.device{position:relative;width:430px;height:902px;padding:10px;border:4px solid transparent;border-radius:70px;flex:none;
+  background:linear-gradient(#050607,#050607) padding-box,linear-gradient(150deg,#eceef0 0%,#9a9da2 16%,#5c5f65 36%,#cfd1d4 52%,#787b80 70%,#dcdee1 86%,#8b8e93 100%) border-box;
+  box-shadow:0 0 0 1px rgba(0,0,0,.28),inset 0 0 0 1.5px #1d1e21,0 60px 90px -40px rgba(12,18,30,.5),0 26px 44px -26px rgba(12,18,30,.4)}
+.screen{position:relative;width:100%;height:100%;border-radius:56px;overflow:hidden;background:var(--bg);isolation:isolate}
 @media (max-width:920px){
-  .stage{flex-direction:column;align-items:center;padding:0 0 48px;gap:32px}
-  .device{width:100%;max-width:422px;height:874px;padding:0;border-radius:0;box-shadow:none;background:none}
-  .screen{border-radius:0}
-  .panel{position:static;width:auto;max-width:480px;padding:0 16px}
+  .stage{flex-direction:column;align-items:center;padding:40px 16px 80px;gap:56px}
+  .panel{position:static;width:100%;max-width:480px}
+  .site-h{max-width:520px;padding:22px 20px}
 }
 .log{font-family:var(--f-mono);font-size:11px;line-height:1.6;max-height:280px;overflow:auto;padding:12px 16px;border-radius:20px;background:var(--g2);-webkit-user-select:text;user-select:text;white-space:pre-wrap}
 
@@ -607,7 +620,8 @@ button.ph-tag{color:var(--mute)}
   body{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%}
   .stage{display:block;min-height:0;padding:0}
   .panel{display:none}
-  .device{position:fixed;inset:0;width:100%;max-width:none;height:100%;padding:0;border-radius:0;box-shadow:none;background:none}
+  .device{position:fixed;inset:0;width:100%;max-width:none;height:100%;padding:0;border:0;border-radius:0;box-shadow:none;background:none}
+  .site-h,.hw,.device-wrap::before,.device-wrap::after{display:none}
   .screen{border-radius:0}
   .island,.statusbar>*{display:none!important}
   /* iOS Safari는 화면 맨 위에 붙은 position:fixed 요소의 단색 배경을 읽어 상단(상태바) 색을 정한다 */
@@ -1324,11 +1338,12 @@ button.focus-strip{display:block;color:inherit}
 .orbit .oc .ow.wm{font-size:28px;line-height:34px;font-family:"Bricolage Grotesque",var(--f-num);font-weight:700;color:var(--ink)}
 .screen.dark .wm{color:#fff}
 </style>
+<header class="site-h"><span class="wm" role="img" aria-label="moafi">moafi<i></i></span><span class="site-meta">인터랙티브 프로토타입 · iPhone 17 Pro 402 × 874</span></header>
 <div class="stage">
   <aside class="panel" aria-label="프로토타입 탐색">
     <div>
-      <h1><span class="wm" role="img" aria-label="moafi" style="font-size:34px">moafi<i></i></span></h1>
-      <p class="lead mt8">청년층을 위한 금융 실천 앱. 오늘 나의 예산을 먼저 보여주고, 지출·리포트는 출력하여 본인의 자산 상태를 파악할 수 있도록 도와줍니다.</p>
+      <h1 class="hero-t">오늘 쓸 수 있는 돈부터<br>보여 주는 청년 금융 앱</h1>
+      <p class="lead">청년층을 위한 금융 실천 앱. 오늘 나의 예산을 먼저 보여주고, 지출·리포트는 출력하여 본인의 자산 상태를 파악할 수 있도록 도와줍니다.</p>
     </div>
     <div class="guide">
       <h2>둘러보는 방법</h2>
@@ -1338,13 +1353,15 @@ button.focus-strip{display:block;color:inherit}
         <li><span class="g-no">2</span><div><b>바로 둘러보기</b>
           <p>진단 없이도 아래 버튼을 누르면 원하는 화면으로 바로 이동해요.</p></div></li>
       </ol>
-      <p class="g-foot">화면 안에서는 클릭과 스크롤로 조작해요<br>iPhone 17 Pro 크기 (402 × 874)</p>
+      <p class="g-foot">화면 안에서는 클릭과 스크롤로 조작해요</p>
     </div>
     <div><h2>화면</h2><p class="pl-d">누르면 해당 화면으로 바로 이동해요</p><div class="pgs" id="navScreens"></div></div>
     <div><h2>사용자 유형 · 실천 항목 구분</h2><p class="pl-d">진단 결과 대신 유형을 골라, 유형마다 홈과 화면이 어떻게 달라지는지 봐요</p><div class="pl" id="navPersona"></div></div>
   </aside>
 
+  <div class="device-wrap">
   <div class="device">
+    <i class="hw l act" aria-hidden="true"></i><i class="hw l vu" aria-hidden="true"></i><i class="hw l vd" aria-hidden="true"></i><i class="hw r pw" aria-hidden="true"></i><i class="hw r cam" aria-hidden="true"></i>
     <div class="screen nav-light" id="screen">
       <div class="statusbar"><span class="num">9:41</span>
         <span class="row g4" aria-hidden="true">
@@ -1385,6 +1402,7 @@ button.focus-strip{display:block;color:inherit}
       <div class="layer" id="layer"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
       <div class="grid-ov" id="gridOv" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     </div>
+  </div>
   </div>
 </div>
 
