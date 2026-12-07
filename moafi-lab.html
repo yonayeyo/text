@@ -58,6 +58,16 @@ svg{display:block}
 .panel .pl{display:flex;flex-wrap:wrap;gap:6px}
 .panel .pl button{height:32px;padding:0 12px;border-radius:999px;background:var(--paper);border:1px solid var(--g3);font-size:12px}
 .panel .pl button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.panel .pl-d{font-size:12px;color:var(--g6);line-height:1.5;margin:-2px 0 10px}
+.panel .guide{background:var(--paper);border-radius:20px;padding:18px 18px 16px;box-shadow:inset 0 0 0 1px var(--g2)}
+.panel .g-steps{list-style:none;display:grid;gap:14px}
+.panel .g-steps li{display:grid;grid-template-columns:20px 1fr;gap:10px;align-items:start}
+.panel .g-no{width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:11px;display:grid;place-items:center;font-family:var(--f-num);margin-top:1px}
+.panel .g-steps b{font-size:14px;font-weight:600}
+.panel .g-steps p{font-size:12px;line-height:1.55;color:var(--g6);margin-top:4px}
+.panel .tag-live{display:inline-flex;align-items:center;height:18px;padding:0 7px;margin-left:6px;border-radius:999px;font-size:10px;vertical-align:1px;box-shadow:inset 0 0 0 1px var(--ink)}
+.panel .g-go{margin-top:10px;height:32px;padding:0 14px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:12px}
+.panel .g-foot{margin-top:14px;padding-top:12px;border-top:1px solid var(--g2);font-size:11px;color:var(--g6);line-height:1.5}
 .panel .spec{font-family:var(--f-mono);font-size:11px;color:var(--g6);line-height:1.7}
 
 .device{width:422px;height:894px;padding:10px;border-radius:64px;background:#0B0E12;box-shadow:0 0 0 2px #373A3E inset,0 30px 60px -20px rgba(0,0,0,.35);flex:none}
@@ -1315,9 +1325,20 @@ button.focus-strip{display:block;color:inherit}
       <h1><span class="wm" role="img" aria-label="moafi" style="font-size:34px">moafi<i></i></span></h1>
       <p class="lead mt8">청년층을 위한 금융 실천 앱. 오늘 나의 예산을 먼저 보여주고, 지출·리포트는 출력하여 본인의 자산 상태를 파악할 수 있도록 도와줍니다.</p>
     </div>
-    <div><h2>화면</h2><div class="pl" id="navScreens"></div></div>
-    <div><h2>사용자 유형 · 실천 항목 구분</h2><div class="pl" id="navPersona"></div></div>
-    <div><h2>상황 재현</h2><div class="pl" id="navScen"></div></div>
+    <div class="guide">
+      <h2>둘러보는 방법</h2>
+      <ol class="g-steps">
+        <li><span class="g-no">1</span><div><b>진단부터 해 보기</b><span class="tag-live">실제 작동</span>
+          <p>진단은 실제로 작동해요. 20문항(약 5분)에 답하면 결과에 따라 사용자 유형과 홈의 실천 항목 순서가 달라져요.</p>
+          <button type="button" class="g-go" data-go="ob0">진단 시작하기 →</button></div></li>
+        <li><span class="g-no">2</span><div><b>바로 둘러보기</b>
+          <p>진단 없이도 아래 버튼을 누르면 원하는 화면으로 바로 이동해요.</p></div></li>
+      </ol>
+      <p class="g-foot">화면 안에서는 클릭과 스크롤로 조작해요<br>iPhone 17 Pro 크기 (402 × 874)</p>
+    </div>
+    <div><h2>화면</h2><p class="pl-d">누르면 해당 화면으로 바로 이동해요</p><div class="pl" id="navScreens"></div></div>
+    <div><h2>사용자 유형 · 실천 항목 구분</h2><p class="pl-d">진단 결과 대신 유형을 골라, 유형마다 홈과 화면이 어떻게 달라지는지 봐요</p><div class="pl" id="navPersona"></div></div>
+    <div><h2>상황 재현</h2><p class="pl-d">결제 · 입금 · 정산처럼 쓰는 중에 생기는 일을 재현해요</p><div class="pl" id="navScen"></div></div>
   </aside>
 
   <div class="device">
